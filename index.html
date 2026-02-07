@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+.card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+.emoji {
+    font-size: 60px;
+}
+h1 {
+    font-size: 22px;
+    margin: 20px 0;
+}
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+}
+button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+}
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+#noBtn {
+    background: #e0e0e0;
+    position: absolute;
+}
+.hidden {
+    display: none;
+}
+.love {
+    margin-top: 20px;
+    font-size: 24px;
+    color: #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="emoji">🐱❤️</div>
+    <h1>Nehaa babyyyy, will you be my Valentine?</h1>
+
+    <div class="buttons" id="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div class="love hidden" id="loveMsg">
+        💕 I knew it! I love you 💕
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const loveMsg = document.getElementById("loveMsg");
+const buttons = document.getElementById("buttons");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+yesBtn.addEventListener("click", () => {
+    buttons.classList.add("hidden");
+    loveMsg.classList.remove("hidden");
+});
+</script>
+
+</body>
+</html>
